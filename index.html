@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baccarat Shoe Analyzer</title>
+<style>
+body{
+    background:#0b1220;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    padding:20px;
+}
+.card{
+    background:#111827;
+    border:1px solid #374151;
+    border-radius:12px;
+    padding:20px;
+    margin:10px auto;
+    max-width:350px;
+}
+button{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+}
+.result{
+    font-size:24px;
+    font-weight:bold;
+    margin:20px 0;
+}
+</style>
+</head>
+<body>
+
+<h1>Baccarat Shoe Analyzer Pro</h1>
+
+<div class="card">
+    <div class="result" id="result">Chưa có dữ liệu</div>
+    <button onclick="add('Player')">Player Thắng</button>
+    <button onclick="add('Banker')">Banker Thắng</button>
+    <button onclick="add('Tie')">Hòa</button>
+    <button onclick="resetData()">Reset</button>
+</div>
+
+<div class="card">
+    <h3>Thống kê</h3>
+    <p id="stats"></p>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem('baccarat') || '[]');
+
+function add(x){
+    data.push(x);
+    localStorage.setItem('baccarat', JSON.stringify(data));
+    update();
+}
+
+function resetData(){
+    data=[];
+    localStorage.setItem('baccarat', JSON.stringify(data));
+    update();
+}
+
+function update(){
+    let p=data.filter(x=>x==='Player').length;
+    let b=data.filter(x=>x==='Banker').length;
+    let t=data.filter(x=>x==='Tie').length;
+    let total=data.length;
+
+    document.getElementById('stats').innerHTML =
+        'Tổng: '+total+' ván<br>'+
+        'Player: '+p+'<br>'+
+        'Banker: '+b+'<br>'+
+        'Tie: '+t;
+
+    if(total===0){
+        document.getElementById('result').innerText='Chưa có dữ liệu';
+        return;
+    }
+
+    let pp=(p/total*100).toFixed(1);
+    let bp=(b/total*100).toFixed(1);
+
+    if(pp>bp){
+        document.getElementById('result').innerText='Xu hướng: PLAYER '+pp+'%';
+    }else{
+        document.getElementById('result').innerText='Xu hướng: BANKER '+bp+'%';
+    }
+}
+update();
+</script>
+
+</body>
+</html>
